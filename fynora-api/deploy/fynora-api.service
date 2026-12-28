@@ -1,0 +1,41 @@
+[Unit]
+Description=Fynora HTTP API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=fynora
+Group=fynora
+WorkingDirectory=/opt/fynora-api
+Environment=RUST_LOG=info
+EnvironmentFile=-/etc/fynora-api.env
+ExecStart=/opt/fynora-api/fynora-api
+StateDirectory=fynora-api
+StateDirectoryMode=0750
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=10
+
+# Memory limits for the 952 MB VM.Standard.E2.1.Micro instance.
+MemoryHigh=96M
+MemoryMax=192M
+MemorySwapMax=64M
+
+# Hardening. The service binds a port above 1024 and needs no capabilities.
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

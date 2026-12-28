@@ -1,0 +1,30 @@
+# Build output
+fynora-api/target/
+fynora-api/data/
+fynora-mobile/.dart_tool/
+fynora-mobile/build/
+fynora-mobile/android/.gradle/
+fynora-mobile/android/local.properties
+fynora-mobile/android/app/debug/
+fynora-mobile/android/app/profile/
+fynora-mobile/android/app/release/
+
+# Local deployment material and credentials (never commit)
+docs/oci/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+.env
+.env.*
+**/key.properties
+
+# Local tooling artifacts
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+.idea/
+*.iml
